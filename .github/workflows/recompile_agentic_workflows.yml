@@ -30,6 +30,7 @@ jobs:
             ${{ github.token }}
             ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
             ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
+          only_job: true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
           gh extension install github/gh-aw
