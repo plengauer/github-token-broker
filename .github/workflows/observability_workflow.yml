@@ -3,6 +3,7 @@ on:
   workflow_run: # zizmor: ignore[dangerous-triggers] No untrusted code is run.
     workflows:
       - Autobackport
+      - Autotriage
       - Autoversion
       - Claude
       - CodeQL
@@ -18,7 +19,7 @@ jobs:
   export:
     runs-on: ubuntu-latest
     steps:
-      - uses: plengauer/opentelemetry-github/actions/instrument/workflow@v5.69.0
+      - uses: plengauer/opentelemetry-github/actions/instrument/workflow@c4b54d70bde4e9144ef7e08efdbe21eb4a72d5fc # v5.69.0
         env:
           OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
           OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
