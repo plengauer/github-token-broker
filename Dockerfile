@@ -3,7 +3,8 @@ FROM python:3.15.2-slim
 WORKDIR /app
 
 COPY requirements.txt main.py ./
-RUN pip install --no-cache-dir -r requirements.txt && opentelemetry-bootstrap -a install
+RUN pip install --no-cache-dir -r requirements.txt
+RUN opentelemetry-bootstrap -a install
 
 ENV OTEL_SERVICE_NAME="GitHub Token Broker"
 ENV OTEL_TRACES_EXPORTER=otlp_proto_http
