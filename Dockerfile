@@ -5,7 +5,7 @@ WORKDIR /app
 COPY requirements.txt main.py ./
 RUN pip install --no-cache-dir -r requirements.txt && opentelemetry-bootstrap -a install
 
-ENV OTEL_SERVICE_NAME="github-token-broker"
+ENV OTEL_SERVICE_NAME="GitHub Token Broker"
 ENV OTEL_TRACES_EXPORTER=otlp_proto_http
 ENV OTEL_METRICS_EXPORTER=otlp_proto_http
 ENV OTEL_LOGS_EXPORTER=otlp_proto_http
