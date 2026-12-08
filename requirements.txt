@@ -3,8 +3,8 @@ gunicorn==27.0.1
 PyJWT[crypto]==2.15.1
 requests==2.34.2
 opentelemetry-distro==0.65b0
-opentelemetry-propagator-b3==1.44.0
-opentelemetry-exporter-otlp==1.44.0
+opentelemetry-propagator-b3==1.46.1
+opentelemetry-exporter-otlp==1.46.1
 opentelemetry-resourcedetector-docker==0.5.1
 opentelemetry-resourcedetector-kubernetes==0.4.1
 opentelemetry-sdk-extension-aws==2.1.0
