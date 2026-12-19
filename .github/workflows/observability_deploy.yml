@@ -28,7 +28,7 @@ jobs:
             ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
           only_job: true
       - id: broker
-        uses: plengauer/github-token-broker@7662aea69a91a337926425c1bdceedf3b562413a # main
+        uses: plengauer/github-token-broker@14d8a079def9bd84189d6bfd1b2b917ba3d27b00 # main
         with:
           url: ${{ vars.TOKEN_BROKER_URL }}
       - uses: plengauer/opentelemetry-github/actions/instrument/deploy@c4b54d70bde4e9144ef7e08efdbe21eb4a72d5fc # v5.69.0
