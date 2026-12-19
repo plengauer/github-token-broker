@@ -59,7 +59,7 @@ jobs:
           secrets_to_redact: |-
             ${{ github.token }}
       - id: broker
-        uses: plengauer/github-token-broker@7662aea69a91a337926425c1bdceedf3b562413a # main
+        uses: plengauer/github-token-broker@14d8a079def9bd84189d6bfd1b2b917ba3d27b00 # main
         with:
           url: ${{ vars.TOKEN_BROKER_URL }}
       - id: autoversion
