@@ -19,7 +19,7 @@ runs:
         set -e
         [ -n "$BROKER_URL" ] || { echo "::error::broker url is empty (is the TOKEN_BROKER_URL variable set?)"; exit 1; }
         [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ] || { echo "::error::missing OIDC context, the job needs 'permissions: id-token: write'"; exit 1; }
-        oidc_jwt="$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$BROKER_URL" | sed -n 's/.*"value": *"\([^"]*\)".*/\1/p')"
+        oidc_jwt="$(curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$BROKER_URL" | sed -n 's/.*"value": *"\([^"]*\)".*/\1/p')"
         [ -n "$oidc_jwt" ]
         echo "::add-mask::$oidc_jwt"
         token="$(OTEL_PROPAGATORS=tracecontext,b3,baggage curl -sSf -X POST "$BROKER_URL/token" -H "Authorization: Bearer $oidc_jwt" | sed -n 's/.*"token": *"\([^"]*\)".*/\1/p')"
