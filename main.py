@@ -28,6 +28,7 @@ MAX_PERMISSIONS = {
     "actions": "write",
     "checks": "write",
     "contents": "write",
+    "copilot_requests": "write",  # autoversion calls Copilot with the broker token
     "issues": "write",
     "metadata": "read",
     "pull_requests": "write",

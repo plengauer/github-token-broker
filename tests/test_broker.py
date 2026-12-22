@@ -29,6 +29,8 @@ jobs:
   build:
     permissions: {id-token: write, contents: write, issues: read, secrets: write, administration: write}
   lint: {}
+  copilot:
+    permissions: {copilot-requests: write}
   matrix:
     strategy: {matrix: {os: [a, b]}}
     permissions: {issues: write}
@@ -57,7 +59,7 @@ def github(monkeypatch):
     fake = SimpleNamespace(job="build", sent=[])
     granted = {
         "actions": "write", "contents": "write", "issues": "write", "pull_requests": "write",
-        "workflows": "write", "secrets": "write", "administration": "write", "metadata": "read",
+        "workflows": "write", "copilot_requests": "write", "secrets": "write", "administration": "write", "metadata": "read",
     }
 
     def get(url, **kwargs):
@@ -95,6 +97,7 @@ def call(aud=URL, headers=None, run_id="5", **kwargs):
 @pytest.mark.parametrize("job, expected", [
     ("build", {"contents": "write", "issues": "read", "workflows": "write"}),
     ("lint", {"contents": "read"}),
+    ("copilot", {"copilot_requests": "write"}),
     ("matrix (a)", {"issues": "write"}),
     ("Deploy test", {"contents": "write", "issues": "write", "workflows": "write"}),
     ("Deploy prod", {"contents": "read"}),
