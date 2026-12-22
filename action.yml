@@ -5,7 +5,7 @@ inputs:
     description: Base URL of the github-token-broker (also used as the OIDC audience).
     required: true
   permissions:
-    description: 'Optional JSON object narrowing the token permissions, for example {"contents":"read"}. Defaults to everything the broker allows.'
+    description: 'Optional JSON object narrowing the token permissions, for example {"contents":"read"}. Defaults to the permissions of the job.'
     required: false
 outputs:
   token:
